@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Учебная афиша Уфы. Выберите концерт, турнир или шоу, посмотрите расписание и забронируйте места в зале. События вымышлены.">
+  <title>Афиша Уфы — концерты, турниры и шоу</title>
+  <link rel="preload" as="font" type="font/woff2" href="inter-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="inter-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="img/jpeg.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a href="./" class="home">Афиша</a>
+    <span class="city"><i data-icon="pin"></i>Уфа</span>
+    <label class="search"><i data-icon="search"></i><input aria-label="Поиск событий" type="search" id="query" placeholder="Поиск событий" maxlength="90" autocomplete="off"></label>
+    <nav>
+      <button id="favorites" aria-label="Избранное" aria-pressed="false"><i data-icon="heart"></i><span>Избранное</span></button>
+      <button id="mine"><i data-icon="ticket"></i>Мои брони</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="hero" aria-label="Главные события">
+      <div id="feature" aria-live="polite"></div>
+      <div class="controls" hidden>
+        <div id="dots"></div>
+        <button aria-label="Предыдущее событие" data-step="-1"><i data-icon="left"></i></button>
+        <button aria-label="Следующее событие" data-step="1"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <section id="catalog" aria-labelledby="heading">
+      <div class="catalog-head">
+        <h1 id="heading">Все события</h1>
+        <div class="filters">
+          <div class="drop">
+            <button id="dateButton" aria-expanded="false" aria-controls="dates"><i data-icon="calendar"></i><span>Все даты</span><i data-icon="down"></i></button>
+            <div id="dates" class="popup" hidden></div>
+          </div>
+          <label><span id="kind-label">Категория</span><i data-icon="down"></i><select aria-label="Категория" id="kind"><option value="">Все категории</option><option>Концерты</option><option>Турниры</option><option>Шоу</option></select></label>
+          <label><span id="genre-label">Жанр</span><i data-icon="down"></i><select id="genre" aria-label="Жанр"><option value="">Все жанры</option></select></label>
+          <label><span id="age-label">Возраст</span><i data-icon="down"></i><select id="age" aria-label="Возраст"><option value="">Любой возраст</option></select></label>
+          <button id="reset" hidden aria-label="Сбросить фильтры" title="Сбросить фильтры"><i data-icon="close"></i></button>
+        </div>
+      </div>
+      <div id="grid" aria-live="polite"><p>Загружаем события…</p></div>
+    </section>
+    <noscript>Для выбора мест включите JavaScript в браузере.</noscript>
+  </main>
+  <footer class="wrap"><span>Учебная афиша Уфы · События и даты вымышлены</span><a href="https://github.com/demer700/afisha/blob/main/IMAGES.md">Источники изображений</a><a href="#admin" id="manage">Управление</a></footer>
+  <dialog aria-labelledby="dialog-title" id="window"><div id="content"></div></dialog>
+</body>
+</html>
