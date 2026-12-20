@@ -1,5 +1,6 @@
 import {$,esc,icon,img,day,when,cat,api,read,save,dialog} from './common.js'
 import {detail,mine} from './booking.js'
+import {events as example} from './program.js'
 
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 const grid=$('#grid'),hero=$('#hero'),query=$('#query'),dateButton=$('#dateButton'),dates=$('#dates')
@@ -67,10 +68,12 @@ function renderGrid(){
     }
   }
 }
-function failure(e){
-  hero.hidden=true
-  grid.innerHTML=`<div class="empty">${esc(e.message)}<p><button class="secondary" id="retry">Повторить</button></p></div>`
-  $('#retry').onclick=init
+function preview(params){
+  const q=(params.get('q')||'').toLowerCase()
+  return example.filter(e=>Object.keys(filters).every(k=>!params.has(k)||String(e[k])===params.get(k)))
+    .filter(e=>[e.title,e.venue,e.genre,e.description].join(' ').toLowerCase().includes(q))
+    .map(e=>({...e,sessions:e.sessions.filter(s=>!date||s.starts.startsWith(date))}))
+    .filter(e=>e.sessions.length>0)
 }
 async function filter(){
   const id=++version,params=new URLSearchParams()
@@ -89,11 +92,11 @@ async function filter(){
   $('#reset').hidden=!params.size
   hero.hidden=liked||!!params.size||!slides.length
   try{
-    const next=params.size?await api('events?'+params):all
+    const next=!$('#connection').hidden?preview(params):params.size?await api('events?'+params):all
     if(id!==version)return
     results=next
     renderGrid()
-  }catch(e){if(id===version)failure(e)}
+  }catch{if(id===version)catalog(example,false)}
 }
 function reset(){
   date=query.value=''
@@ -121,17 +124,28 @@ $('#favorites').onclick=()=>{liked=!liked;filter()}
 $('#mine').onclick=mine
 query.oninput=()=>{clearTimeout(timer);timer=setTimeout(filter,210)}
 for(const k in filters)$('#'+k).onchange=filter
-async function init(){
-  try{
-    all=await api('events')
-    const picks=['jpeg','dota','kanye'].map(k=>all.find(e=>e.id===k)).filter(Boolean)
-    slides=[...new Set([...picks,...all])].slice(0,3)
-    slide=0
-    choices()
-    renderHero()
-    filter()
-  }catch(e){failure(e)}
+function catalog(items,online){
+  all=items
+  $('#connection').hidden=online
+  const picks=['jpeg','dota','kanye'].map(k=>all.find(e=>e.id===k)).filter(Boolean)
+  slides=[...new Set([...picks,...all])].slice(0,3)
+  slide=0
+  choices()
+  renderHero()
+  filter()
 }
+async function init(){
+  $('#retry').disabled=true
+  $('#retry').textContent='Подключение…'
+  try{catalog(await api('events'),true)}
+  catch{catalog(example,false)}
+  finally{
+    $('#retry').disabled=false
+    $('#retry').textContent='Повторить'
+  }
+}
+$('#retry').onclick=init
+window.addEventListener('online',()=>{if(!$('#connection').hidden)init()})
 async function manage(){
   if(location.hash!=='#admin')return
   const {admin}=await import('./admin.js')

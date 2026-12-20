@@ -1,4 +1,4 @@
-import { events as seed } from './program.mjs'
+import { events as seed } from './docs/program.js'
 
 const columns=['title','kind','genre','age','duration','description','venue','address','image']
 const insertEvent='INSERT INTO events(id,'+columns.join(',')+') VALUES(?,?,?,?,?,?,?,?,?,?)'

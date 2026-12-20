@@ -94,6 +94,8 @@ article{min-width:0;position:relative}
 .venue{display:block;margin-top:5px}
 .empty{grid-column:1/-1;text-align:center;padding:48px 0}
 .empty p{color:var(--muted);margin:14px 0 23px}
+#connection{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#fff5d9;color:#65471b;font-size:14px}
+#retry{text-decoration:underline}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:66px;gap:20px;padding:26px 0 32px;flex-wrap:wrap}
 footer span{margin-right:auto}
 @keyframes reveal{from{opacity:.45}to{opacity:1}}
